@@ -21,7 +21,7 @@ public class PaintOption extends JPanel {
 			Color.RED, Color.ORANGE, Color.YELLOW, Color.GREEN, Color.CYAN, Color.BLUE, Color.MAGENTA, Color.PINK,
 			new Color(0x8B4513), new Color(0x800080) };
 
-	private Character[] chars = IntStream.rangeClosed(32, 126).mapToObj(cp -> (char) cp).toArray(Character[]::new);
+	private Character[] chars = IntStream.rangeClosed(33, 126).mapToObj(cp -> (char) cp).toArray(Character[]::new);
 
 	// private String[] colori = { "Cyan", "BLUE", "GREEN", "Orange", "Pink", "Red",
 	// "White", "Yellow" };
