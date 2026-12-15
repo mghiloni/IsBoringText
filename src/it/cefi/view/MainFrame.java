@@ -1,0 +1,82 @@
+package it.cefi.view;
+
+
+
+import java.awt.BorderLayout;
+
+import java.awt.GridBagLayout;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+
+import it.cefi.model.Tabella;
+
+
+
+
+
+
+
+
+public class MainFrame extends JFrame{
+
+	private static final long serialVersionUID = 1L;
+
+
+	
+
+	private Panel extraPanel;
+	private PaintOption paneBox;
+	private LoadSavePanel loadSavePanel;
+	
+	
+
+	public MainFrame(Tabella tabella) {
+		super("Main");
+		setSize(1250, 920);
+		setLocationRelativeTo(null);
+		setLayout(new BorderLayout());
+
+		//panel = new Panel(tabella);
+		loadSavePanel = new LoadSavePanel(tabella);
+		MyToolBar toolBar2 = new MyToolBar(loadSavePanel);
+		paneBox = new PaintOption(tabella);
+		MyToolBar toolBar = new MyToolBar(paneBox);
+		extraPanel = new Panel(tabella);
+		MyToolBar toolBar3 = new MyToolBar(extraPanel);
+		add(toolBar, BorderLayout.WEST);
+		add(toolBar2, BorderLayout.NORTH);
+		add(toolBar3, BorderLayout.EAST);
+   
+     
+		//add(paneBox);
+		//add(panel);
+
+		
+
+
+		setFocusable(true);
+		
+		//tabella.setPreferredScrollableViewportSize(new Dimension(100, 100)); // quadrata
+		
+
+		JPanel wrapper = new JPanel(new GridBagLayout()); // centra il contenuto
+		wrapper.add(tabella);
+		//add(tabella, BorderLayout.CENTER);
+		add(wrapper, BorderLayout.CENTER);
+		//tabella.setFocusable(true);
+		
+
+		setResizable(true);
+		//pack();
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setVisible(true);
+
+	}
+
+
+
+	
+	
+	
+}
