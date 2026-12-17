@@ -9,7 +9,7 @@ import java.awt.event.ActionListener;
 import javax.swing.BorderFactory;
 
 import javax.swing.JPanel;
-import javax.swing.JSlider;
+
 
 
 import it.cefi.model.Tabella;
@@ -22,7 +22,7 @@ public class Panel extends JPanel {
 	private PressButton[] buttonsList = new PressButton[7];
 	private String[] nomiFunzioni = { "chooseCharToFill", "animaUno", "cubeInCube", "circolo", "fromCenter",
 			"startTimer",  "tocToc" };
-	private JSlider slider;
+
 
 	public Panel(Tabella tabella) {
 		super();
@@ -39,165 +39,18 @@ public class Panel extends JPanel {
 		gridConstraints.gridwidth = 1;
 		ActionListener listener = e -> {
 			switch (e.getActionCommand()) {
-			case "chooseCharToFill" -> {
-				Thread thread = new Thread(() -> {
-
-					try {
-						tabella.chooseCharToFill(5);
-
-					} catch (InterruptedException p) {
-						Thread.currentThread().interrupt();
-					}
-
-				});
-
-				thread.start();
-
-			}
-			case "animaUno" -> {
-
-				{
-					Thread thread = new Thread(() -> {
-
-						try {
-
-							tabella.animaUno(5);
-
-						} catch (InterruptedException p) {
-							Thread.currentThread().interrupt();
-						}
-
-					});
-
-					thread.start();
-
-				}
-
-			}
-
-			
-
-			
-			case "cubeInCube" -> {
-
-				{
-					Thread thread = new Thread(() -> {
-
-						try {
-							tabella.cubeInCube(0, 0, 30);
-
-						} catch (InterruptedException p) {
-							Thread.currentThread().interrupt();
-						}
-
-					});
-
-					thread.start();
-
-				}
-
-			}
-			case "circolo" -> {
-
-				{
-					Thread thread = new Thread(() -> {
-
-						try {
-							tabella.circolo();
-
-						} catch (InterruptedException p) {
-							Thread.currentThread().interrupt();
-						}
-
-					});
-
-					thread.start();
-
-				}
-
-			}
-			case "fromCenter" -> {
-
-				{
-					Thread thread = new Thread(() -> {
-
-						try {
-							tabella.fromCenter();
-
-						} catch (InterruptedException p) {
-							Thread.currentThread().interrupt();
-						}
-
-					});
-
-					thread.start();
-
-				}
-
-			}
-			case "startTimer" -> {
-
-				{
-					Thread thread = new Thread(() -> {
-
-						try {
-
-							tabella.startTimer(30, 0, 0);
-
-						} catch (InterruptedException p) {
-							Thread.currentThread().interrupt();
-						}
-
-					});
-
-					thread.start();
-
-				}
-			}
-			
-			case "tocToc" -> {
-
-				Thread thread = new Thread(() -> {
-
-					try {
-						tabella.tocToc();
-
-					} catch (InterruptedException p) {
-						Thread.currentThread().interrupt();
-					}
-
-				});
-
-				thread.start();
-
-			}
-			
-			
-
-			}
-
+			   case "chooseCharToFill" -> tabella.lancia(() -> tabella.chooseCharToFill(5));
+		        case "animaUno"         -> tabella.lancia(() -> tabella.animaUno(5));
+		        case "cubeInCube"       -> tabella.lancia(() -> tabella.cubeInCube(0, 0, 30));
+		        case "circolo"          -> tabella.lancia(tabella::circolo);
+		        case "fromCenter"       -> tabella.lancia(tabella::fromCenter);
+		        case "startTimer"       -> tabella.lancia(() -> tabella.startTimer(30, 0, 0));
+		        case "tocToc"           -> tabella.lancia(tabella::tocToc);
+		    }
 		};
 
-		slider = new JSlider(JSlider.HORIZONTAL, 0, 100, 50); // orientamento, min, max, valore iniziale
 
-		// Tacche e etichette (opzionale)
-		slider.setMajorTickSpacing(10);
-		slider.setMinorTickSpacing(10);
-		slider.setPaintTicks(true);
-		slider.setPaintLabels(true);
-		slider.setSnapToTicks(true);
 
-		// label ChoseColor
-		// cmbo box color
-
-		// label letter
-		// txt char
-
-		// label speed
-
-		gridConstraints.gridwidth = 4;
-
-		gridConstraints.gridx = 0;
 
 		// add(slider, gridConstraints);
 

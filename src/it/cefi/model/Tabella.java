@@ -12,6 +12,9 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import javax.swing.BorderFactory;
 import javax.swing.JTable;
@@ -130,6 +133,34 @@ public class Tabella extends JTable {
 		}
 
 	}
+	  private final ExecutorService executor = Executors.newSingleThreadExecutor(r -> {
+	        Thread t = new Thread(r, "animazioni");
+	        t.setDaemon(true);
+	        return t;
+	    });
+	    private Future<?> corrente;
+
+	    @FunctionalInterface
+	    public interface Animazione {
+	        void esegui() throws InterruptedException;
+	    }
+
+	    public void lancia(Animazione a) {
+	        if (corrente != null && !corrente.isDone()) {
+	            corrente.cancel(true);
+	        }
+	        corrente = executor.submit(() -> {
+	            try {
+	                a.esegui();
+	            } catch (InterruptedException e) {
+	                Thread.currentThread().interrupt();
+	            }
+	        });
+	    }
+
+	    public void stop() {
+	        executor.shutdownNow();
+	    }
 
 	/**
 	 * Riempie il box del carattere scelto

@@ -21,40 +21,22 @@ public class LoadSavePanel extends JPanel {
 
 	public LoadSavePanel(Tabella tabella) {
 		super();
-		setLayout(new BoxLayout(this,BoxLayout.Y_AXIS));
+		setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
 		ActionListener listener = e -> {
 			switch (e.getActionCommand()) {
 
-			case "scriviDisegno" -> {
+			case "scriviDisegno" -> tabella.lancia(() -> tabella.scriviDisegno(10, "dati.bin"));
 
-				Thread thread = new Thread(() -> {
-
-					try {
-						tabella.scriviDisegno(10, "dati.bin");
-
-					} catch (InterruptedException p) {
-						Thread.currentThread().interrupt();
-					}
-
-				});
-
-				thread.start();
-
-			}
-			case "Clean" -> {
-				tabella.clean();
-			}
-			case "Save" -> {
-				SpyYou.salvaScrittura();
-			}
+			case "Clean" -> tabella.lancia(() -> tabella.clean());
+			case "Save" -> tabella.lancia(() -> SpyYou.salvaScrittura());
 
 			}
 
 		};
-		
+
 		for (int i = 0; i < buttonsList.length; i++) {
-			buttonsList[i] = new PressButton(nomiFunzioni[i].toString(), tabella, Color.GREEN,190,150);
+			buttonsList[i] = new PressButton(nomiFunzioni[i].toString(), tabella, Color.GREEN, 190, 150);
 			buttonsList[i].setActionCommand(buttonsList[i].getName());
 			buttonsList[i].addActionListener(listener);
 			buttonsList[i].setMaximumSize(new Dimension(Integer.MAX_VALUE, buttonsList[i].getPreferredSize().height));
@@ -62,7 +44,7 @@ public class LoadSavePanel extends JPanel {
 			add(buttonsList[i]);
 
 		}
-		
+
 //		BoxSelection<PressButton> comboSaveLoad = new BoxSelection<>(buttonsList,6,45,8);
 //		comboSaveLoad.addActionListener(_ -> {
 //			System.out.println("Premuto");
@@ -72,11 +54,6 @@ public class LoadSavePanel extends JPanel {
 //		    
 //		});
 //		
-		
-		
-		
-		
-		
 
 	}
 
