@@ -142,11 +142,11 @@ public class Tabella extends JTable {
 	public void chooseCharToFill(long sleep) throws InterruptedException {
 		
 		char z = selectChar;
+		final Color colore = coloreIndex;
 
 		for (int i = 0; i < getRowCount(); i++) {
 			for (int j = 0; j < getColumnCount(); j++) {
 				final int r = i, c = j;
-				final Color colore = coloreIndex;
 				SwingUtilities.invokeLater(() -> {
 					setValueAt(z, r, c);
 					setColore(r, c, colore);
@@ -297,12 +297,12 @@ public class Tabella extends JTable {
 	public void animaUno(long sleep) throws InterruptedException {
 
 		char t = selectChar;
+		final Color colore = coloreIndex;
 		
 		for (int i = 0; i < getRowCount(); i++) {
 			for (int j = getColumnCount() - 1; j >= 0; j--) {
 
 				final int r = i, c = j;
-				final Color colore = coloreIndex;
 				SwingUtilities.invokeLater(() -> {
 
 					setValueAt(t, r, c);
@@ -322,14 +322,14 @@ public class Tabella extends JTable {
 	 * 
 	 * 
 	 */
-	public void iterS(int riga, int pivot, int quante, long sleep) throws InterruptedException {
+	private void iterS(int riga, int pivot, int quante, long sleep, char u, Color paint) throws InterruptedException {
 		int dir = 1;
 		int count = 0;
 		int jp = dir == 1 ? riga : (getRowCount() - 1) - riga;
 		quante = quante > dime ? dime : quante;
 		
-		char z = selectChar;
-		final Color colore = coloreIndex;
+		final char z = u;
+		final Color colore = paint;
 		while (count < quante) {
 
 			for (int h = 0, nr = jp; h < quante; h++, nr += dir) {
@@ -361,32 +361,36 @@ public class Tabella extends JTable {
 	 * @param quante
 	 * @throws InterruptedException
 	 */
-	public void cubeInCube(int startx, int starty, char z, int quante) throws InterruptedException {
+	public void cubeInCube(int startx, int starty, int quante) throws InterruptedException {
 		int count = 0;
 		quante = quante > dime ? dime : quante;
 		int cap = quante;
 		int x = startx, y = starty;
+		char z = selectChar;
+		Color colore = coloreIndex;
 		while (count <= cap) {
 
-			iterS(x, y, quante, 5);
+			iterS(x, y, quante, 5, z, colore);
 			x++;
 			y++;
 	
 			quante -= 2;
 			cap--;
 			count++;
+			z++;
+			
 
 		}
 
 	}
 
-	private void iterColonne(int riga, int pivot, int quante, long sleep, char z)
+	private void iterColonne(int riga, int pivot, int quante, long sleep, char z, Color cooll)
 			throws InterruptedException {
 		int dir = pivot <= (getRowCount() / 2) ? 1 : -1;
 		int jp = dir == 1 ? riga : (getRowCount() - 1) - riga;
+		final Color colore = cooll;
 
 		for (int h = 0, nr = jp; h < quante; h++, nr += dir) {
-			final Color colore = coloreIndex;
 			final int d = nr, p = pivot;
 
 			SwingUtilities.invokeLater(() -> {
@@ -418,13 +422,13 @@ public class Tabella extends JTable {
 
 	}
 
-	private void iterRighe(int colonna, int pivot, int quante, long sleep, char z)
+	private void iterRighe(int colonna, int pivot, int quante, long sleep, char z, Color cooll)
 			throws InterruptedException {
 		int dir = pivot <= (getColumnCount() / 2) ? -1 : 1;
 		int jp = dir == 1 ? colonna : (getColumnCount() - 1) - colonna;
+		final Color colore = cooll;
 
 		for (int h = 0, nr = jp; h < quante; h++, nr += dir) {
-			final Color colore = coloreIndex;
 			final int d = pivot, p = nr;
 
 			SwingUtilities.invokeLater(() -> {
@@ -445,22 +449,22 @@ public class Tabella extends JTable {
 	 * @param color
 	 * @throws InterruptedException
 	 */
-	public void circolo(char z) throws InterruptedException {
+	public void circolo() throws InterruptedException {
 		int quante = getColumnCount();
 		int s = 0, pv = 0, pn = getColumnCount() - 1;
-		
-		z = selectChar;
+		final Color colore = coloreIndex;
+		char z = selectChar;
 		while (quante != 1) {
 //			Add limit to th snake
 
 			// if(s > 20 && pv>20) {
 //				return;
 //			}
-			iterColonne(s, pv, quante, 10, z); // sopra
-			iterRighe(s, pn, quante, 10, z); // destra
+			iterColonne(s, pv, quante, 10, z,colore); // sopra
+			iterRighe(s, pn, quante, 10, z,colore); // destra
 			quante--;
-			iterColonne(s, pn, quante, 10, z); // sotto
-			iterRighe(s, pv, quante, 10, z); // sinistra
+			iterColonne(s, pn, quante, 10, z,colore); // sotto
+			iterRighe(s, pv, quante, 10, z,colore); // sinistra
 			quante--;
 			s++;
 			pv++;
@@ -482,6 +486,7 @@ public class Tabella extends JTable {
 		int cos = dime / 2;
 		int coox;
 		int cooy;
+		final Color colore = coloreIndex;
 		
 
 		int[][] dire = { { 0, 0 }, { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 }, { -1, -1 }, { 1, 1 }, { 1, -1 }, { -1, 1 }
@@ -495,13 +500,12 @@ public class Tabella extends JTable {
 
 				coox = dire[i][0] + cos;
 				cooy = dire[i][1] + cos;
-				System.out.println(coox + "  " + cooy + "  ." + i);
+			
 
 				final int d = coox, p = cooy, z = selectChar + count;
 
 				// System.out.println(d + " " + p);
 				if (d < getColumnCount() && p < getColumnCount()) {
-					final Color colore = coloreIndex;
 					SwingUtilities.invokeLater(() -> {
 						setValueAt((char) z, d, p);
 						setColore(d, p, colore);

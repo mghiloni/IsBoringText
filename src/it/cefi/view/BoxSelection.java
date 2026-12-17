@@ -5,17 +5,16 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Insets;
 import java.awt.Rectangle;
-import java.util.EventListener;
 
-import javax.swing.BorderFactory;
-import javax.swing.DefaultListCellRenderer;
+
+
 import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
+
 import javax.swing.JList;
 
 import javax.swing.ScrollPaneConstants;
-import javax.swing.SwingConstants;
+
 import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.plaf.basic.BasicComboPopup;
 import javax.swing.plaf.basic.ComboPopup;

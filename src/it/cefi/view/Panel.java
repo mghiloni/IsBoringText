@@ -19,8 +19,8 @@ public class Panel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 
-	private PressButton[] buttonsList = new PressButton[8];
-	private String[] nomiFunzioni = { "chooseCharToFill", "animaUno", "iterS", "cubeInCube", "circolo", "fromCenter",
+	private PressButton[] buttonsList = new PressButton[7];
+	private String[] nomiFunzioni = { "chooseCharToFill", "animaUno", "cubeInCube", "circolo", "fromCenter",
 			"startTimer",  "tocToc" };
 	private JSlider slider;
 
@@ -43,7 +43,7 @@ public class Panel extends JPanel {
 				Thread thread = new Thread(() -> {
 
 					try {
-						tabella.chooseCharToFill(20);
+						tabella.chooseCharToFill(5);
 
 					} catch (InterruptedException p) {
 						Thread.currentThread().interrupt();
@@ -61,7 +61,7 @@ public class Panel extends JPanel {
 
 						try {
 
-							tabella.animaUno(20);
+							tabella.animaUno(5);
 
 						} catch (InterruptedException p) {
 							Thread.currentThread().interrupt();
@@ -75,32 +75,16 @@ public class Panel extends JPanel {
 
 			}
 
-			case "iterS" -> {
+			
 
-				{
-					Thread thread = new Thread(() -> {
-
-						try {
-							tabella.iterS(0, 0, 50, slider.getValue() * 10);
-
-						} catch (InterruptedException p) {
-							Thread.currentThread().interrupt();
-						}
-
-					});
-
-					thread.start();
-
-				}
-
-			}
+			
 			case "cubeInCube" -> {
 
 				{
 					Thread thread = new Thread(() -> {
 
 						try {
-							tabella.cubeInCube(0, 0, 'µ', 60);
+							tabella.cubeInCube(0, 0, 30);
 
 						} catch (InterruptedException p) {
 							Thread.currentThread().interrupt();
@@ -119,7 +103,7 @@ public class Panel extends JPanel {
 					Thread thread = new Thread(() -> {
 
 						try {
-							tabella.circolo('║');
+							tabella.circolo();
 
 						} catch (InterruptedException p) {
 							Thread.currentThread().interrupt();

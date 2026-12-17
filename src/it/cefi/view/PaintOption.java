@@ -1,9 +1,7 @@
 package it.cefi.view;
 
 import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
+
 
 import java.util.stream.IntStream;
 
@@ -22,7 +20,7 @@ public class PaintOption extends JPanel {
 			new Color(0x8B4513), new Color(0x800080) };
 
 	private Character[] chars = IntStream.rangeClosed(33, 126).mapToObj(cp -> (char) cp).toArray(Character[]::new);
-
+	
 	// private String[] colori = { "Cyan", "BLUE", "GREEN", "Orange", "Pink", "Red",
 	// "White", "Yellow" };
 
@@ -30,7 +28,7 @@ public class PaintOption extends JPanel {
 
 		setLayout(new BoxLayout(this,BoxLayout.Y_AXIS));
 		setBorder(BorderFactory.createEtchedBorder());
-
+		
 
 
 		BoxSelection<Character> comboBox = new BoxSelection<>(chars, 5, 50, 8);
