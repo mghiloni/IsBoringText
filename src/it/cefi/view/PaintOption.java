@@ -1,14 +1,14 @@
 package it.cefi.view;
 
 import java.awt.Color;
-
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 
 import java.util.stream.IntStream;
 
 import javax.swing.BorderFactory;
-
+import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 
 import it.cefi.model.Tabella;
@@ -28,14 +28,10 @@ public class PaintOption extends JPanel {
 
 	public PaintOption(Tabella tabella) {
 
-		setLayout(new FlowLayout());
+		setLayout(new BoxLayout(this,BoxLayout.Y_AXIS));
 		setBorder(BorderFactory.createEtchedBorder());
-		GridBagConstraints gridConstraints = new GridBagConstraints();
-		gridConstraints.weightx = 1;
-		gridConstraints.weighty = 1;
-		gridConstraints.ipadx = 20;
-		gridConstraints.ipady = 20;
-		gridConstraints.fill = GridBagConstraints.HORIZONTAL;
+
+
 
 		BoxSelection<Character> comboBox = new BoxSelection<>(chars, 5, 50, 8);
 		comboBox.setFont(tabella.getFont());
@@ -77,6 +73,7 @@ public class PaintOption extends JPanel {
 //			
 //		});
 
+		
 		add(comboBox);
 
 		add(comboColor);

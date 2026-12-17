@@ -6,8 +6,10 @@ import java.awt.BorderLayout;
 
 import java.awt.GridBagLayout;
 
+import javax.swing.Box;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JToolBar;
 
 import it.cefi.model.Tabella;
 
@@ -39,15 +41,19 @@ public class MainFrame extends JFrame{
 
 		//panel = new Panel(tabella);
 		loadSavePanel = new LoadSavePanel(tabella);
-		MyToolBar toolBar2 = new MyToolBar(loadSavePanel);
 		paneBox = new PaintOption(tabella);
-		MyToolBar toolBar = new MyToolBar(paneBox);
+		
+		JToolBar toolBar = new JToolBar(JToolBar.VERTICAL);
+		toolBar.add(paneBox);
+		toolBar.add(Box.createVerticalGlue());
+		toolBar.add(loadSavePanel);
+		//MyToolBar toolBar2 = new MyToolBar(loadSavePanel);
 		extraPanel = new Panel(tabella);
-		MyToolBar toolBar3 = new MyToolBar(extraPanel);
 		add(toolBar, BorderLayout.WEST);
-		add(toolBar2, BorderLayout.NORTH);
-		add(toolBar3, BorderLayout.EAST);
+		//add(toolBar2, BorderLayout.NORTH);
    
+		MyToolBar toolBar3 = new MyToolBar(extraPanel);
+		add(toolBar3, BorderLayout.EAST);
      
 		//add(paneBox);
 		//add(panel);

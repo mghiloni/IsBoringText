@@ -1,14 +1,21 @@
 package it.cefi.view;
 
 import java.awt.Component;
-
+import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Insets;
 import java.awt.Rectangle;
+import java.util.EventListener;
 
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JLabel;
 import javax.swing.JList;
 
 import javax.swing.ScrollPaneConstants;
+import javax.swing.SwingConstants;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.plaf.basic.BasicComboPopup;
 import javax.swing.plaf.basic.ComboPopup;
@@ -23,11 +30,33 @@ public class BoxSelection<E> extends JComboBox<E> {
 
     public BoxSelection(E[] items, int columns, int cellWidth, int maxRows) {
         super(items);
+        
         this.columns = columns;
         this.cellWidth = cellWidth;
         this.maxRows = maxRows;
         
+        setFont(new Font("SansSerif", Font.PLAIN, 20));
+
+
+
+           
+ 
+        
         setUI(new BasicComboBoxUI() {
+    
+        	@Override
+            protected void installDefaults() {
+                super.installDefaults();
+                squareButton = false;   // la freccia non è più quadrata
+            }
+
+            @Override
+            protected JButton createArrowButton() {
+                JButton b = super.createArrowButton();
+                b.setPreferredSize(new Dimension(20, 20));   // ora conta solo la larghezza (20)
+                return b;
+            }
+
 
 			@Override
             protected ComboPopup createPopup() {
@@ -73,6 +102,7 @@ public class BoxSelection<E> extends JComboBox<E> {
             }
         });
     }
+
 
 
 }
