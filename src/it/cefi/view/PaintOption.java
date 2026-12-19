@@ -21,6 +21,9 @@ public class PaintOption extends JPanel {
 
 	private Character[] chars = IntStream.rangeClosed(33, 126).mapToObj(cp -> (char) cp).toArray(Character[]::new);
 	
+	
+	private String[] pensName = {"standard", "penQuad", "penQuadRTwo"};
+	
 	// private String[] colori = { "Cyan", "BLUE", "GREEN", "Orange", "Pink", "Red",
 	// "White", "Yellow" };
 
@@ -41,36 +44,27 @@ public class PaintOption extends JPanel {
 		ColorIcon[] palet = new ColorIcon[COLORS.length];
 
 		for (int i = 0; i < COLORS.length; i++) {
-			palet[i] = new ColorIcon(COLORS[i], 30, 30);
+			palet[i] = new ColorIcon(COLORS[i], 50, 50);
 		}
 
-		BoxSelection<ColorIcon> comboColor = new BoxSelection<>(palet, 5, 30, 4);
+		BoxSelection<ColorIcon> comboColor = new BoxSelection<>(palet, 5, 50, 4);
 		comboColor.addActionListener(_ -> {
 			Integer indexColor = (Integer) comboColor.getSelectedIndex();
 			tabella.setColoreIndex(COLORS[indexColor]);
+			
 
 		});
+		
+		BoxSelection<String> comboPen= new BoxSelection<>(pensName, 5, 50, 4);
+		comboPen.addActionListener(_ -> {
+			Integer indexPen = (Integer) comboPen.getSelectedIndex();
+			tabella.setPenSelected(indexPen);
+			
+		});
 
-//		String[] penelli = { "tondo", "1a1", "cosi" };
-//		JComboBox<String> penBox = new JComboBox<>(penelli);
-//		penBox.addActionListener(_ -> {
-//			System.out.println("Slerfgfdgd");			
-//			
-//		});
 
-//		String[] fonts = { "Chth", "BLhth", "GREhthEN", "Orhthange", "Phthink", "Rhthed" };
-//		JComboBox<String> fontBox = new JComboBox<>(fonts);
-//		fontBox.addActionListener(e -> {
-//			//String font = (String) fontBox.getSelectedIndex();
-//			Font f = tabella.getFontMio();
-//			
-//			
-//			Map<TextAttribute, ? > jak = f.getAttributes();
-//			jak.forEach((k, v) -> System.out.printf("%-15s : %s%n", k, v));
-//			var g = jak.keySet();
-//			
-//		});
 
+		add(comboPen);
 		
 		add(comboBox);
 

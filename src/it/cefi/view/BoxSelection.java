@@ -3,15 +3,17 @@ package it.cefi.view;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Graphics;
 import java.awt.Insets;
 import java.awt.Rectangle;
 
-
-
 import javax.swing.JButton;
 import javax.swing.JComboBox;
-
+import javax.swing.JLabel;
 import javax.swing.JList;
+import javax.swing.ListCellRenderer;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.SwingConstants;
 
 import javax.swing.ScrollPaneConstants;
 
@@ -21,87 +23,119 @@ import javax.swing.plaf.basic.ComboPopup;
 
 public class BoxSelection<E> extends JComboBox<E> {
 
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-    private final int columns;
-    private final int cellWidth;
-    private final int maxRows;
+	private final int columns;
+	private final int cellWidth;
+	private final int maxRows;
+	private int charSize = 20;
 
-    public BoxSelection(E[] items, int columns, int cellWidth, int maxRows) {
-        super(items);
-        
-        this.columns = columns;
-        this.cellWidth = cellWidth;
-        this.maxRows = maxRows;
-        
-        setFont(new Font("SansSerif", Font.PLAIN, 20));
+	public BoxSelection(E[] items, int columns, int cellWidth, int maxRows) {
+		super(items);
 
+		this.columns = columns;
+		this.cellWidth = cellWidth;
+		this.maxRows = maxRows;
 
+		Font font = new Font("Corbel", Font.BOLD, charSize);
 
-           
- 
-        
-        setUI(new BasicComboBoxUI() {
-    
-        	@Override
-            protected void installDefaults() {
-                super.installDefaults();
-                squareButton = false;   // la freccia non è più quadrata
-            }
-
-            @Override
-            protected JButton createArrowButton() {
-                JButton b = super.createArrowButton();
-                b.setPreferredSize(new Dimension(20, 20));   // ora conta solo la larghezza (20)
-                return b;
-            }
-
+		setUI(new BasicComboBoxUI() {
 
 			@Override
-            protected ComboPopup createPopup() {
-                return new BasicComboPopup(comboBox) {
-                    private static final long serialVersionUID = 1L;
+			public void paintCurrentValue(Graphics g, Rectangle bounds, boolean hasFocus) {
+			    Object value = comboBox.getSelectedItem();
+			    if (value == null) return;
 
-                    {
-                        list.setLayoutOrientation(JList.HORIZONTAL_WRAP);
-                        list.setVisibleRowCount(-1);
-                        list.setFixedCellWidth(BoxSelection.this.cellWidth);
-                        scroller.setHorizontalScrollBarPolicy(
-                                ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-                    }
+			    ListCellRenderer<Object> r = comboBox.getRenderer();
+			    Component c = r.getListCellRendererComponent(listBox, value, -1, false, false);
+			    c.setFont(font);   // forzato qui, dopo che il renderer ha finito
 
-                    @Override
-                    protected Rectangle computePopupBounds(int px, int py, int pw, int ph) {
-                        int cols = BoxSelection.this.columns;
-                        int cw = BoxSelection.this.cellWidth;
-                        int n = comboBox.getItemCount();
-                        int totalRows = Math.max(1, (int) Math.ceil(n / (double) cols));
-                        int rows = Math.min(BoxSelection.this.maxRows, totalRows);
+			    currentValuePane.paintComponent(g, c, comboBox,
+			            bounds.x, bounds.y, bounds.width, bounds.height);
+			}
+			
+			@Override
+			protected void installDefaults() {
+				super.installDefaults();
+				squareButton = false;
+				comboBox.setFont(font);
+			}
 
-                        // altezza cella reale: la prendo dal renderer, non a occhio
-                        Object proto = comboBox.getItemAt(0);
-                        Component c = comboBox.getRenderer().getListCellRendererComponent(
-                                list, proto, 0, false, false);
-                        int ch = c.getPreferredSize().height;
-                        list.setFixedCellWidth(cw);
-                        list.setFixedCellHeight(ch);
+			@Override
+			protected JButton createArrowButton() {
+				JButton b = super.createArrowButton();
+				b.setPreferredSize(new Dimension(10, 10));
+				return b;
+			}
 
-                        // margini reali del bordo dello scroller
-                        Insets in = scroller.getInsets();
-                        int w = cols * cw + in.left + in.right;
-                        int h = rows * ch + in.top + in.bottom;
+			@Override
+			protected ComboPopup createPopup() {
+				return new BasicComboPopup(comboBox) {
+					private static final long serialVersionUID = 1L;
 
-                        // se serve la scrollbar verticale, aggiungo la sua larghezza
-                        if (totalRows > rows) {
-                            w += scroller.getVerticalScrollBar().getPreferredSize().width;
-                        }
-                        return super.computePopupBounds(px, py, w, h);
-                    }
-                };
-            }
-        });
-    }
+					{
+						list.setLayoutOrientation(JList.HORIZONTAL_WRAP);
+						list.setVisibleRowCount(-1);
+						list.setFixedCellWidth(BoxSelection.this.cellWidth);
+						scroller.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+					}
 
+					@Override
+					protected Rectangle computePopupBounds(int px, int py, int pw, int ph) {
+						int cols = BoxSelection.this.columns;
+						int cw = BoxSelection.this.cellWidth;
+						int n = comboBox.getItemCount();
+						int totalRows = Math.max(1, (int) Math.ceil(n / (double) cols));
+						int rows = Math.min(BoxSelection.this.maxRows, totalRows);
 
+					
+						Object proto = comboBox.getItemAt(0);
+						Component c = comboBox.getRenderer().getListCellRendererComponent(list, proto, 0, false, false);
+						int ch = c.getPreferredSize().height;
+						list.setFixedCellWidth(cw);
+						list.setFixedCellHeight(ch);
+
+					
+						Insets in = scroller.getInsets();
+						int w = cols * cw + in.left + in.right;
+						int h = rows * ch + in.top + in.bottom;
+
+						
+						if (totalRows > rows) {
+							w += scroller.getVerticalScrollBar().getPreferredSize().width;
+						}
+						return super.computePopupBounds(px, py, w, h);
+					}
+				};
+			}
+		});
+		setFont(font);
+
+		setRenderer(new DefaultListCellRenderer() {
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected,
+					boolean cellHasFocus) {
+				JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected,
+						cellHasFocus);
+				label.setFont(font);
+				label.setHorizontalAlignment(SwingConstants.CENTER); // opzionale
+				return label;
+			}
+		});
+
+	}
+
+	public int getCharSize() {
+		return charSize;
+	}
+
+	public void setCharSize(int charSize) {
+		this.charSize = charSize;
+	}
+	
+	
+	
 
 }

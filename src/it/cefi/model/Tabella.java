@@ -28,19 +28,21 @@ public class Tabella extends JTable {
 
 	private static final long serialVersionUID = 1L;
 
-
 	private final Color[][] colori;
 	private final int dime;
-	private char selectChar = '@';
+	private char selectChar = '!';
 	private Color coloreIndex = Color.WHITE;
 	private String nomeFont = "Corbel";
+
 	private int[][] penQuadRTwo = { { 0, 0 }, { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 }, { -1, -1 }, { 1, 1 }, { 1, -1 },
 			{ -1, 1 }, { 0, -2 }, { -2, 0 }, { 0, 2 }, { 2, 0 } };
 
 	private int[][] penQuad = { { 0, 0 }, { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 }, { -1, -1 }, { 1, 1 }, { 1, -1 },
 			{ -1, 1 } };
-	private List<int[][]> pens = new ArrayList<>(Arrays.asList(penQuad, penQuadRTwo));
-	private String penSelected = "penQuad";
+
+	private int[][] standard = { { 0, 0 } };
+	private List<int[][]> pens = new ArrayList<>(Arrays.asList(standard, penQuad, penQuadRTwo));
+	private int penSelected = 0;
 
 	public Tabella(int dime) {
 		this.dime = dime;
@@ -54,7 +56,7 @@ public class Tabella extends JTable {
 		};
 
 		super(tableModel);
-		
+
 		setRowHeight(11);
 		for (int i = 0; i < dime; i++) {
 			getColumnModel().getColumn(i).setMinWidth(11);
@@ -133,34 +135,35 @@ public class Tabella extends JTable {
 		}
 
 	}
-	  private final ExecutorService executor = Executors.newSingleThreadExecutor(r -> {
-	        Thread t = new Thread(r, "animazioni");
-	        t.setDaemon(true);
-	        return t;
-	    });
-	    private Future<?> corrente;
 
-	    @FunctionalInterface
-	    public interface Animazione {
-	        void esegui() throws InterruptedException;
-	    }
+	private final ExecutorService executor = Executors.newSingleThreadExecutor(r -> {
+		Thread t = new Thread(r, "animazioni");
+		t.setDaemon(true);
+		return t;
+	});
+	private Future<?> corrente;
 
-	    public void lancia(Animazione a) {
-	        if (corrente != null && !corrente.isDone()) {
-	            corrente.cancel(true);
-	        }
-	        corrente = executor.submit(() -> {
-	            try {
-	                a.esegui();
-	            } catch (InterruptedException e) {
-	                Thread.currentThread().interrupt();
-	            }
-	        });
-	    }
+	@FunctionalInterface
+	public interface Animazione {
+		void esegui() throws InterruptedException;
+	}
 
-	    public void stop() {
-	        executor.shutdownNow();
-	    }
+	public void lancia(Animazione a) {
+		if (corrente != null && !corrente.isDone()) {
+			corrente.cancel(true);
+		}
+		corrente = executor.submit(() -> {
+			try {
+				a.esegui();
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
+			}
+		});
+	}
+
+	public void stop() {
+		executor.shutdownNow();
+	}
 
 	/**
 	 * Riempie il box del carattere scelto
@@ -171,7 +174,7 @@ public class Tabella extends JTable {
 	 */
 
 	public void chooseCharToFill(long sleep) throws InterruptedException {
-		
+
 		char z = selectChar;
 		final Color colore = coloreIndex;
 
@@ -213,7 +216,7 @@ public class Tabella extends JTable {
 
 		if ((Character) getValueAt(riga, colonna) == null || (Character) getValueAt(riga, colonna) != z) {
 			SwingUtilities.invokeLater(() -> {
-				penQuadPlus(riga, colonna, z, indexColor, penQuad);
+				penQuadPlus(riga, colonna, z, indexColor, pens.get(penSelected));
 				// setValueAt(z, riga, colonna);
 				// setColore(riga, colonna, colore);
 
@@ -273,52 +276,42 @@ public class Tabella extends JTable {
 	}
 
 	public void fotoADisegno(int[] wert, long sleep) throws InterruptedException {
-		
-	
-		
-			for(int y = 0, r = 0, c= 0; y < wert.length ; y++, r++) {
-				if ((y % dime) == 0 ) {
-					r = 0;
-					c++;
-					c = c >= dime? dime-1:c;
-					
-					
-				}
-				
-				
-				final int d = r, p = c, k = y;
-				SwingUtilities.invokeLater(() -> {
 
-					setValueAt('¶', p, d);
-					setColore(p, d, new Color(wert[k]));
+		for (int y = 0, r = 0, c = 0; y < wert.length; y++, r++) {
+			if ((y % dime) == 0) {
+				r = 0;
+				c++;
+				c = c >= dime ? dime - 1 : c;
 
-				});
-				
 			}
 
-			
+			final int d = r, p = c, k = y;
+			SwingUtilities.invokeLater(() -> {
+
+				setValueAt('¶', p, d);
+				setColore(p, d, new Color(wert[k]));
+
+			});
+
+		}
 
 	}
+
 	public void fotoADisegnoGlifi(Glifo[] wert, long sleep) throws InterruptedException {
-		
-		for(int i = 0; i < wert.length; i++) {
+
+		for (int i = 0; i < wert.length; i++) {
 			final int h = i;
-			
+
 			SwingUtilities.invokeLater(() -> {
-				
+
 				setValueAt(wert[h].getGlifu(), wert[h].getPosRig(), wert[h].getPosCol());
-				setColore( wert[h].getPosRig(), wert[h].getPosCol(), wert[h].getColorGlifu());
-				
+				setColore(wert[h].getPosRig(), wert[h].getPosCol(), wert[h].getColorGlifu());
+
 			});
-			//Thread.sleep(sleep);
-			
+			// Thread.sleep(sleep);
+
 		}
-		
-		
-		
-		
-		
-		
+
 	}
 
 	/*
@@ -329,7 +322,7 @@ public class Tabella extends JTable {
 
 		char t = selectChar;
 		final Color colore = coloreIndex;
-		
+
 		for (int i = 0; i < getRowCount(); i++) {
 			for (int j = getColumnCount() - 1; j >= 0; j--) {
 
@@ -358,7 +351,7 @@ public class Tabella extends JTable {
 		int count = 0;
 		int jp = dir == 1 ? riga : (getRowCount() - 1) - riga;
 		quante = quante > dime ? dime : quante;
-		
+
 		final char z = u;
 		final Color colore = paint;
 		while (count < quante) {
@@ -404,12 +397,11 @@ public class Tabella extends JTable {
 			iterS(x, y, quante, 5, z, colore);
 			x++;
 			y++;
-	
+
 			quante -= 2;
 			cap--;
 			count++;
 			z++;
-			
 
 		}
 
@@ -491,11 +483,11 @@ public class Tabella extends JTable {
 			// if(s > 20 && pv>20) {
 //				return;
 //			}
-			iterColonne(s, pv, quante, 10, z,colore); // sopra
-			iterRighe(s, pn, quante, 10, z,colore); // destra
+			iterColonne(s, pv, quante, 10, z, colore); // sopra
+			iterRighe(s, pn, quante, 10, z, colore); // destra
 			quante--;
-			iterColonne(s, pn, quante, 10, z,colore); // sotto
-			iterRighe(s, pv, quante, 10, z,colore); // sinistra
+			iterColonne(s, pn, quante, 10, z, colore); // sotto
+			iterRighe(s, pv, quante, 10, z, colore); // sinistra
 			quante--;
 			s++;
 			pv++;
@@ -518,7 +510,6 @@ public class Tabella extends JTable {
 		int coox;
 		int cooy;
 		final Color colore = coloreIndex;
-		
 
 		int[][] dire = { { 0, 0 }, { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 }, { -1, -1 }, { 1, 1 }, { 1, -1 }, { -1, 1 }
 
@@ -531,7 +522,6 @@ public class Tabella extends JTable {
 
 				coox = dire[i][0] + cos;
 				cooy = dire[i][1] + cos;
-			
 
 				final int d = coox, p = cooy, z = selectChar + count;
 
@@ -706,11 +696,11 @@ public class Tabella extends JTable {
 		return pens;
 	}
 
-	public String getPenSelected() {
+	public int getPenSelected() {
 		return penSelected;
 	}
 
-	public void setPenSelected(String penSelected) {
+	public void setPenSelected(int penSelected) {
 		this.penSelected = penSelected;
 	}
 
