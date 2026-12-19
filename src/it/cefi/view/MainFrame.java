@@ -75,7 +75,6 @@ public class MainFrame extends JFrame{
 		add(wrapper, BorderLayout.CENTER);
 		//tabella.setFocusable(true);
 		
-
 		setResizable(true);
 		//pack();
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

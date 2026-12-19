@@ -16,8 +16,8 @@ public class LoadSavePanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 
-	private PressButton[] buttonsList = new PressButton[3];
-	private String[] nomiFunzioni = { "Save", "scriviDisegno", "Clean" };
+	private PressButton[] buttonsList = new PressButton[4];
+	private String[] nomiFunzioni = { "Save", "scriviDisegno", "Clean", "Grid" };
 
 	public LoadSavePanel(Tabella tabella) {
 		super();
@@ -30,6 +30,7 @@ public class LoadSavePanel extends JPanel {
 
 			case "Clean" -> tabella.lancia(() -> tabella.clean());
 			case "Save" -> tabella.lancia(() -> SpyYou.salvaScrittura());
+			case "Grid" -> tabella.gridNoGrid();
 
 			}
 

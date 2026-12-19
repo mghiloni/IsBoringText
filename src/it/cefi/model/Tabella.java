@@ -33,6 +33,7 @@ public class Tabella extends JTable {
 	private char selectChar = '!';
 	private Color coloreIndex = Color.WHITE;
 	private String nomeFont = "Corbel";
+	private boolean showNoShow;
 
 	private int[][] penQuadRTwo = { { 0, 0 }, { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 }, { -1, -1 }, { 1, 1 }, { 1, -1 },
 			{ -1, 1 }, { 0, -2 }, { -2, 0 }, { 0, 2 }, { 2, 0 } };
@@ -90,12 +91,13 @@ public class Tabella extends JTable {
 
 		setFont(new Font("Corbel", Font.BOLD, 10));
 		setIntercellSpacing(new Dimension(0, 0));
-		setShowGrid(false);
+
+		//setShowGrid(false);
 		setCellSelectionEnabled(false);
 
-		// 2) renderer che legge la matrice
 		DefaultTableCellRenderer renderer = new DefaultTableCellRenderer() {
 			private static final long serialVersionUID = 1L;
+			
 
 			@Override
 			public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
@@ -104,15 +106,20 @@ public class Tabella extends JTable {
 				Color c = colori[row][column];
 				setForeground(c != null ? c : Color.WHITE);
 				setBackground(Color.BLACK);
+				setBorder(showNoShow
+			                ? BorderFactory.createLineBorder(Color.DARK_GRAY, 1)
+			                : BorderFactory.createEmptyBorder());
 				return this;
 			}
 
 			@Override
 			public void setBorder(Border b) {
-				super.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+				super.setBorder(b);
 			}
 		};
 		renderer.setHorizontalAlignment(SwingConstants.CENTER);
+		renderer.setVerticalAlignment(SwingConstants.CENTER);
+		
 		setDefaultRenderer(Object.class, renderer);
 
 	}
@@ -136,6 +143,11 @@ public class Tabella extends JTable {
 
 	}
 
+	
+
+	
+	
+	
 	private final ExecutorService executor = Executors.newSingleThreadExecutor(r -> {
 		Thread t = new Thread(r, "animazioni");
 		t.setDaemon(true);
@@ -703,5 +715,17 @@ public class Tabella extends JTable {
 	public void setPenSelected(int penSelected) {
 		this.penSelected = penSelected;
 	}
+
+	public boolean isShowNoShow() {
+		return showNoShow;
+	}
+
+	public void gridNoGrid() {
+	    showNoShow = !showNoShow;
+	    setShowGrid(showNoShow);
+	    repaint();
+	}
+	
+	
 
 }
