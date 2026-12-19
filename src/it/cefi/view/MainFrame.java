@@ -5,8 +5,10 @@ package it.cefi.view;
 import java.awt.BorderLayout;
 
 import java.awt.GridBagLayout;
+import java.awt.Image;
 
 import javax.swing.Box;
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JToolBar;
@@ -34,11 +36,12 @@ public class MainFrame extends JFrame{
 	
 
 	public MainFrame(Tabella tabella) {
-		super("Main");
+		super("IsBoringText");
 		setSize(1250, 920);
 		setLocationRelativeTo(null);
 		setLayout(new BorderLayout());
-
+		Image icon = new ImageIcon(getClass().getResource("/icon.png")).getImage();
+	    setIconImage(icon);
 		//panel = new Panel(tabella);
 		loadSavePanel = new LoadSavePanel(tabella);
 		paneBox = new PaintOption(tabella);
