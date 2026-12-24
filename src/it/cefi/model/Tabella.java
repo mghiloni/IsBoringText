@@ -6,7 +6,6 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 
-
 import javax.swing.BorderFactory;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
@@ -25,28 +24,15 @@ public class Tabella extends JTable {
 	private Color coloreIndex = Color.WHITE;
 	private String nomeFont = "Corbel";
 	private boolean showNoShow;
-	
-	
-
-//	private int[][] penQuadRTwo = { { 0, 0 }, { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 }, { -1, -1 }, { 1, 1 }, { 1, -1 },
-//			{ -1, 1 }, { 0, -2 }, { -2, 0 }, { 0, 2 }, { 2, 0 } };
-//
-//	private int[][] penQuad = { { 0, 0 }, { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 }, { -1, -1 }, { 1, 1 }, { 1, -1 },
-//			{ -1, 1 } };
-//
-//	private int[][] standard = { { 0, 0 } };
-//	private List<int[][]> pens = new ArrayList<>(Arrays.asList(standard, penQuad, penQuadRTwo));
-//	private int penSelected = 0;
 
 	public Tabella(int dime) {
 		this.dime = dime;
-	
-	
+
 		DefaultTableModel tableModel = new DefaultTableModel(dime, dime) {
 
 			@Override
 			public boolean isCellEditable(int row, int column) {
-				// all cells false
+
 				return false;
 			}
 		};
@@ -58,41 +44,16 @@ public class Tabella extends JTable {
 			getColumnModel().getColumn(i).setMinWidth(11);
 
 		}
-//		MouseAdapter handler = new MouseAdapter() {
-//			// https://www.fileformat.info/info/charset/UTF-16/list.htm?start=4096
-//
-//			@Override
-//			public void mousePressed(MouseEvent e) {
-//
-//				int row = rowAtPoint(e.getPoint());
-//				int col = columnAtPoint(e.getPoint());
-//				if (row >= 0 && row <= dime - 1 && col >= 0 && col <= dime - 1)
-//					drawHere(row, col, selectChar, coloreIndex);
-//			}
-//
-//			@Override
-//			public void mouseDragged(MouseEvent e) {
-//				int row = rowAtPoint(e.getPoint());
-//				int col = columnAtPoint(e.getPoint());
-//				if (row >= 0 && row <= dime - 1 && col >= 0 && col <= dime - 1)
-//					drawHere(row, col, selectChar, coloreIndex);
-//			}
-//		};
-//
-//		addMouseListener(handler);
-		//addMouseMotionListener(handler); // <-- fondamentale per il drag
 
 		colori = new Color[dime][dime];
 
 		setFont(new Font("Corbel", Font.BOLD, 10));
 		setIntercellSpacing(new Dimension(0, 0));
 
-		//setShowGrid(false);
 		setCellSelectionEnabled(false);
 
 		DefaultTableCellRenderer renderer = new DefaultTableCellRenderer() {
 			private static final long serialVersionUID = 1L;
-			
 
 			@Override
 			public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
@@ -101,9 +62,8 @@ public class Tabella extends JTable {
 				Color c = colori[row][column];
 				setForeground(c != null ? c : Color.WHITE);
 				setBackground(Color.BLACK);
-				setBorder(showNoShow
-			                ? BorderFactory.createLineBorder(Color.DARK_GRAY, 1)
-			                : BorderFactory.createEmptyBorder());
+				setBorder(showNoShow ? BorderFactory.createLineBorder(Color.DARK_GRAY, 1)
+						: BorderFactory.createEmptyBorder());
 				return this;
 			}
 
@@ -114,12 +74,11 @@ public class Tabella extends JTable {
 		};
 		renderer.setHorizontalAlignment(SwingConstants.CENTER);
 		renderer.setVerticalAlignment(SwingConstants.CENTER);
-		
+
 		setDefaultRenderer(Object.class, renderer);
 
 	}
 
-	// 3) il metodo che volevi: riga, colonna, colore
 	public void setColore(int riga, int colonna, Color colore) {
 		colori[riga][colonna] = colore;
 		repaint(getCellRect(riga, colonna, false));
@@ -138,8 +97,6 @@ public class Tabella extends JTable {
 
 	}
 
-	
-	
 //	private final ExecutorService executor = Executors.newSingleThreadExecutor(r -> {
 //		Thread t = new Thread(r, "animazioni");
 //		t.setDaemon(true);
@@ -174,7 +131,6 @@ public class Tabella extends JTable {
 //		executor.shutdownNow();
 //	}
 
-	
 	public int getDime() {
 		return dime;
 	}
@@ -203,18 +159,14 @@ public class Tabella extends JTable {
 		this.nomeFont = nomeFont;
 	}
 
-
-
 	public boolean isShowNoShow() {
 		return showNoShow;
 	}
 
 	public void gridNoGrid() {
-	    showNoShow = !showNoShow;
-	    setShowGrid(showNoShow);
-	    repaint();
+		showNoShow = !showNoShow;
+		setShowGrid(showNoShow);
+		repaint();
 	}
-	
-	
 
 }
