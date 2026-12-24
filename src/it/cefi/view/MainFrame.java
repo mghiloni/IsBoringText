@@ -13,6 +13,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JToolBar;
 
+import it.cefi.model.Pen;
 import it.cefi.model.Tabella;
 
 
@@ -29,10 +30,10 @@ public class MainFrame extends JFrame{
 
 	
 
-	private Panel extraPanel;
+	private PanelAnimation extraPanel;
 	private PaintOption paneBox;
 	private LoadSavePanel loadSavePanel;
-	
+	private Pen pen;
 	
 
 	public MainFrame(Tabella tabella) {
@@ -42,20 +43,22 @@ public class MainFrame extends JFrame{
 		setLayout(new BorderLayout());
 		Image icon = new ImageIcon(getClass().getResource("/icon.png")).getImage();
 	    setIconImage(icon);
+	    pen = new Pen(tabella);
 		//panel = new Panel(tabella);
-		loadSavePanel = new LoadSavePanel(tabella);
-		paneBox = new PaintOption(tabella);
+		loadSavePanel = new LoadSavePanel(tabella, pen);
+		paneBox = new PaintOption(tabella,pen);
 		
 		JToolBar toolBar = new JToolBar(JToolBar.VERTICAL);
 		toolBar.add(paneBox);
 		toolBar.add(Box.createVerticalGlue());
 		toolBar.add(loadSavePanel);
 		//MyToolBar toolBar2 = new MyToolBar(loadSavePanel);
-		extraPanel = new Panel(tabella);
+		extraPanel = new PanelAnimation(tabella, pen);
 		add(toolBar, BorderLayout.WEST);
 		//add(toolBar2, BorderLayout.NORTH);
    
-		MyToolBar toolBar3 = new MyToolBar(extraPanel);
+		JToolBar toolBar3 = new JToolBar(JToolBar.VERTICAL);
+		toolBar3.add(extraPanel);
 		add(toolBar3, BorderLayout.EAST);
      
 		//add(paneBox);
@@ -73,6 +76,7 @@ public class MainFrame extends JFrame{
 		wrapper.add(tabella);
 		//add(tabella, BorderLayout.CENTER);
 		add(wrapper, BorderLayout.CENTER);
+		
 		//tabella.setFocusable(true);
 		
 		setResizable(true);

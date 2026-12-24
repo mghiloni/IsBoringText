@@ -9,6 +9,7 @@ import java.awt.event.ActionListener;
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 
+import it.cefi.model.Pen;
 import it.cefi.model.SpyYou;
 import it.cefi.model.Tabella;
 
@@ -19,25 +20,25 @@ public class LoadSavePanel extends JPanel {
 	private PressButton[] buttonsList = new PressButton[4];
 	private String[] nomiFunzioni = { "Save", "scriviDisegno", "Clean", "Grid" };
 
-	public LoadSavePanel(Tabella tabella) {
+	public LoadSavePanel(Tabella tabella, Pen pen) {
 		super();
 		setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
 		ActionListener listener = e -> {
 			switch (e.getActionCommand()) {
 
-			case "scriviDisegno" -> tabella.lancia(() -> tabella.scriviDisegno(10, "dati.bin"));
+			case "scriviDisegno" -> pen.lancia(() -> pen.scriviDisegno(10, "dati.bin"));
 
-			case "Clean" -> tabella.lancia(() -> tabella.clean());
-			case "Save" -> tabella.lancia(() -> SpyYou.salvaScrittura());
+			case "Clean" -> pen.lancia(() -> tabella.clean());
+			case "Save" -> pen.lancia(() -> SpyYou.salvaScrittura());
 			case "Grid" -> tabella.gridNoGrid();
-
+			
 			}
 
 		};
 
 		for (int i = 0; i < buttonsList.length; i++) {
-			buttonsList[i] = new PressButton(nomiFunzioni[i].toString(), tabella, Color.GREEN, 190, 150);
+			buttonsList[i] = new PressButton(nomiFunzioni[i].toString(), tabella, Color.GREEN, 140, 100);
 			buttonsList[i].setActionCommand(buttonsList[i].getName());
 			buttonsList[i].addActionListener(listener);
 			buttonsList[i].setMaximumSize(new Dimension(Integer.MAX_VALUE, buttonsList[i].getPreferredSize().height));

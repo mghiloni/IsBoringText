@@ -9,6 +9,7 @@ import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 
+import it.cefi.model.Pen;
 import it.cefi.model.Tabella;
 
 public class PaintOption extends JPanel {
@@ -27,7 +28,7 @@ public class PaintOption extends JPanel {
 	// private String[] colori = { "Cyan", "BLUE", "GREEN", "Orange", "Pink", "Red",
 	// "White", "Yellow" };
 
-	public PaintOption(Tabella tabella) {
+	public PaintOption(Tabella tabella, Pen pen) {
 
 		setLayout(new BoxLayout(this,BoxLayout.Y_AXIS));
 		setBorder(BorderFactory.createEtchedBorder());
@@ -38,7 +39,7 @@ public class PaintOption extends JPanel {
 		comboBox.setFont(tabella.getFont());
 		comboBox.addActionListener(_ -> {
 			Character selezionata = (Character) comboBox.getSelectedItem();
-			tabella.setSelectChar(selezionata);
+			pen.setSelectChar(selezionata);
 		});
 
 		ColorIcon[] palet = new ColorIcon[COLORS.length];
@@ -50,7 +51,7 @@ public class PaintOption extends JPanel {
 		BoxSelection<ColorIcon> comboColor = new BoxSelection<>(palet, 5, 50, 4);
 		comboColor.addActionListener(_ -> {
 			Integer indexColor = (Integer) comboColor.getSelectedIndex();
-			tabella.setColoreIndex(COLORS[indexColor]);
+			pen.setColoreIndex(COLORS[indexColor]);
 			
 
 		});
@@ -58,7 +59,7 @@ public class PaintOption extends JPanel {
 		BoxSelection<String> comboPen= new BoxSelection<>(pensName, 5, 50, 4);
 		comboPen.addActionListener(_ -> {
 			Integer indexPen = (Integer) comboPen.getSelectedIndex();
-			tabella.setPenSelected(indexPen);
+			pen.setPenSelected(indexPen);
 			
 		});
 
