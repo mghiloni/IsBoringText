@@ -118,10 +118,11 @@ public class Pen {
 		for (int i = 0; i < tabella.getRowCount(); i++) {
 			for (int j = 0; j < tabella.getColumnCount(); j++) {
 				final int r = i, c = j;
-				SwingUtilities.invokeLater(() -> {
-					tabella.setValueAt(z, r, c);
-					tabella.setColore(r, c, colore);
-				});
+				writeOn(z,r,c, colore);
+//				SwingUtilities.invokeLater(() -> {
+//					tabella.setValueAt(z, r, c);
+//					tabella.setColore(r, c, colore);
+//				});
 				Thread.sleep(sleep);
 
 			}
@@ -144,6 +145,7 @@ public class Pen {
 			if (riga + stampo[i][0] < dim && colonna + stampo[i][1] < dim && riga + stampo[i][0] >= 0
 					&& colonna + stampo[i][1] >= 0) {
 				// z+=penQuad[i][0];
+				
 				tabella.setValueAt(z, riga + stampo[i][0], colonna + stampo[i][1]);
 				tabella.setColore(riga + stampo[i][0], colonna + stampo[i][1], colore);
 			}
@@ -221,12 +223,13 @@ public class Pen {
 			}
 
 			final int d = r, p = c, k = y;
-			SwingUtilities.invokeLater(() -> {
-
-				tabella.setValueAt('¶', p, d);
-				tabella.setColore(p, d, new Color(wert[k]));
-
-			});
+			writeOn('*',p,d, new Color(wert[k]));
+//			SwingUtilities.invokeLater(() -> {
+//
+//				tabella.setValueAt('¶', p, d);
+//				tabella.setColore(p, d, new Color(wert[k]));
+//
+//			});
 
 		}
 
@@ -236,13 +239,13 @@ public class Pen {
 
 		for (int i = 0; i < wert.length; i++) {
 			final int h = i;
-
-			SwingUtilities.invokeLater(() -> {
-
-				tabella.setValueAt(wert[h].getGlifu(), wert[h].getPosRig(), wert[h].getPosCol());
-				tabella.setColore(wert[h].getPosRig(), wert[h].getPosCol(), wert[h].getColorGlifu());
-
-			});
+			writeOn(wert[h].getGlifu(),wert[h].getPosRig(), wert[h].getPosCol(), wert[h].getColorGlifu());
+//			SwingUtilities.invokeLater(() -> {
+//
+//				tabella.setValueAt(wert[h].getGlifu(), wert[h].getPosRig(), wert[h].getPosCol());
+//				tabella.setColore(wert[h].getPosRig(), wert[h].getPosCol(), wert[h].getColorGlifu());
+//
+//			});
 			// Thread.sleep(sleep);
 
 		}
@@ -262,12 +265,13 @@ public class Pen {
 			for (int j = tabella.getColumnCount() - 1; j >= 0; j--) {
 
 				final int r = i, c = j;
-				SwingUtilities.invokeLater(() -> {
-
-					tabella.setValueAt(t, r, c);
-					tabella.setColore(r, c, colore);
-
-				});
+				writeOn(t,r,c, colore);
+//				SwingUtilities.invokeLater(() -> {
+//
+//					tabella.setValueAt(t, r, c);
+//					tabella.setColore(r, c, colore);
+//
+//				});
 				Thread.sleep(sleep);
 
 			}
@@ -293,12 +297,12 @@ public class Pen {
 
 			for (int h = 0, nr = jp; h < quante; h++, nr += dir) {
 				final int d = nr, p = pivot;
-
-				SwingUtilities.invokeLater(() -> {
-					tabella.setValueAt(z, p, d);
-					tabella.setColore(p, d, colore);
-
-				});
+				writeOn(z,p,d, colore);
+//				SwingUtilities.invokeLater(() -> {
+//					tabella.setValueAt(z, p, d);
+//					tabella.setColore(p, d, colore);
+//
+//				});
 				Thread.sleep(sleep);
 
 			}
@@ -350,12 +354,12 @@ public class Pen {
 
 		for (int h = 0, nr = jp; h < quante; h++, nr += dir) {
 			final int d = nr, p = pivot;
-
-			SwingUtilities.invokeLater(() -> {
-				tabella.setValueAt(z, p, d);
-				tabella.setColore(p, d, colore);
-
-			});
+			writeOn(z,p,d, colore);
+//			SwingUtilities.invokeLater(() -> {
+//				tabella.setValueAt(z, p, d);
+//				tabella.setColore(p, d, colore);
+//
+//			});
 			Thread.sleep(sleep);
 
 		}
@@ -369,12 +373,13 @@ public class Pen {
 		for (int h = 0, nr = jp; h < quante; h++, nr += dir) {
 			final Color colore = coloreIndex;
 			final int d = nr, p = pivot, l = h;
+			writeOn((num[i].charAt(l)),p,d, colore);
 
-			SwingUtilities.invokeLater(() -> {
-				tabella.setValueAt(num[i].charAt(l), p, d);
-				tabella.setColore(p, d, colore);
-
-			});
+//			SwingUtilities.invokeLater(() -> {
+//				tabella.setValueAt(num[i].charAt(l), p, d);
+//				tabella.setColore(p, d, colore);
+//
+//			});
 
 		}
 
@@ -388,12 +393,13 @@ public class Pen {
 
 		for (int h = 0, nr = jp; h < quante; h++, nr += dir) {
 			final int d = pivot, p = nr;
+			writeOn(z,p,d, colore);
 
-			SwingUtilities.invokeLater(() -> {
-				tabella.setValueAt(z, p, d);
-				tabella.setColore(p, d, colore);
-
-			});
+//			SwingUtilities.invokeLater(() -> {
+//				tabella.setValueAt(z, p, d);
+//				tabella.setColore(p, d, colore);
+//
+//			});
 			Thread.sleep(sleep);
 
 		}
@@ -462,11 +468,12 @@ public class Pen {
 
 				// System.out.println(d + " " + p);
 				if (d < tabella.getColumnCount() && p < tabella.getColumnCount()) {
-					SwingUtilities.invokeLater(() -> {
-						tabella.setValueAt((char) z, d, p);
-						tabella.setColore(d, p, colore);
-
-					});
+					writeOn((char)z,d,p, colore);
+//					SwingUtilities.invokeLater(() -> {
+//						tabella.setValueAt((char) z, d, p);
+//						tabella.setColore(d, p, colore);
+//
+//					});
 					Thread.sleep(100);
 				}
 
@@ -589,6 +596,15 @@ public class Pen {
 
 	}
 	//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	
+	private void writeOn(char z, int d, int p, Color colore) {
+		SwingUtilities.invokeLater(() -> {
+			tabella.setValueAt(z, d, p);
+			tabella.setColore(d, p, colore);
+
+		});
+		
+	}
 	
 	public Tabella getTabella() {
 		return tabella;
