@@ -7,6 +7,7 @@ import java.util.stream.IntStream;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import it.cefi.model.Pen;
@@ -22,8 +23,9 @@ public class PaintOption extends JPanel {
 
 	private Character[] chars = IntStream.rangeClosed(33, 126).mapToObj(cp -> (char) cp).toArray(Character[]::new);
 	
-	
-	private String[] pensName = {"standard", "penQuad", "penQuadRTwo"};
+	private ColorIcon[] pensName = {new ColorIcon(Color.BLACK, 16, 16),new ColorIcon(Color.BLACK, 32, 32),new ColorIcon(Color.BLACK, 32, 32, ColorIcon.Forma.ROMBO)};
+//	private Icon[] pensName = {new Icon("#"), "###\n###\n###", "penQuadRTwo"};
+//	private String[] pensName = {"#", "###\n###\n###", "penQuadRTwo"};
 	
 	// private String[] colori = { "Cyan", "BLUE", "GREEN", "Orange", "Pink", "Red",
 	// "White", "Yellow" };
@@ -56,7 +58,7 @@ public class PaintOption extends JPanel {
 
 		});
 		
-		BoxSelection<String> comboPen= new BoxSelection<>(pensName, 5, 50, 4);
+		BoxSelection<ColorIcon> comboPen= new BoxSelection<>(pensName, 5, 50, 8);
 		comboPen.addActionListener(_ -> {
 			Integer indexPen = (Integer) comboPen.getSelectedIndex();
 			pen.setPenSelected(indexPen);
@@ -64,11 +66,13 @@ public class PaintOption extends JPanel {
 		});
 
 
-
+		add(new JLabel("Pen"));
 		add(comboPen);
 		
+		add(new JLabel("Char"));
 		add(comboBox);
 
+		add(new JLabel("Color"));
 		add(comboColor);
 
 //		gridConstraints.gridy = 2;
