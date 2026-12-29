@@ -11,6 +11,7 @@ import javax.swing.Box;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+
 import javax.swing.JToolBar;
 
 import it.cefi.model.Pen;
@@ -72,8 +73,10 @@ public class MainFrame extends JFrame{
 		//tabella.setPreferredScrollableViewportSize(new Dimension(100, 100)); // quadrata
 		
 
-		JPanel wrapper = new JPanel(new GridBagLayout()); // centra il contenuto
+		JPanel wrapper = new JPanel(new GridBagLayout()); 
 		wrapper.add(tabella);
+		
+		
 		//add(tabella, BorderLayout.CENTER);
 		add(wrapper, BorderLayout.CENTER);
 		

@@ -6,6 +6,7 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 
+
 import javax.swing.BorderFactory;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
@@ -74,7 +75,9 @@ public class Tabella extends JTable {
 		};
 		renderer.setHorizontalAlignment(SwingConstants.CENTER);
 		renderer.setVerticalAlignment(SwingConstants.CENTER);
+		
 
+		
 		setDefaultRenderer(Object.class, renderer);
 
 	}
@@ -83,6 +86,7 @@ public class Tabella extends JTable {
 		colori[riga][colonna] = colore;
 		repaint(getCellRect(riga, colonna, false));
 	}
+
 
 	public void clean() {
 		for (int i = 0; i < getRowCount(); i++) {

@@ -9,12 +9,12 @@ public class Glifo implements Serializable{
 
 	private int posRig;
 	private int posCol;
-	private char glifu;
+	private Character glifu;
 	private Color colorGlifu;
 	
 	public Glifo() {}
 	
-	public Glifo(int posRig, int posCol, char glifu, Color colorGlifu) {
+	public Glifo(int posRig, int posCol, Character glifu, Color colorGlifu) {
 		this.posRig = posRig;
 		this.posCol = posCol;
 		this.glifu = glifu;
@@ -32,10 +32,10 @@ public class Glifo implements Serializable{
 	public void setPosCol(int posCol) {
 		this.posCol = posCol;
 	}
-	public char getGlifu() {
+	public Character getGlifu() {
 		return glifu;
 	}
-	public void setGlifu(char glifu) {
+	public void setGlifu(Character glifu) {
 		this.glifu = glifu;
 	}
 	public Color getColorGlifu() {

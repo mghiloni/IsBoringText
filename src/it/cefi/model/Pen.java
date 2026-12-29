@@ -181,7 +181,7 @@ public class Pen {
 			char t = grio.get(i).getGlifu();
 			final Color colore = grio.get(i).getColorGlifu();
 
-			penQuadPlus(r, c, t, colore, penQuad);
+			penQuadPlus(r, c, t, colore, pens.get(penSelected));
 
 			Thread.sleep(sleep);
 
